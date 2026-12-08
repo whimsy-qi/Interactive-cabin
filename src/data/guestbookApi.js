@@ -32,6 +32,15 @@ export function saveLocalNotes(notes) {
   }
 }
 
+function buildAuthHeaders(extra = {}) {
+  const headers = { apikey: SUPABASE_ANON_KEY, ...extra };
+  // Legacy anon JWT keys (eyJ...) accept Bearer; new sb_publishable_ keys only need apikey
+  if (SUPABASE_ANON_KEY.startsWith('eyJ')) {
+    headers.Authorization = `Bearer ${SUPABASE_ANON_KEY}`;
+  }
+  return headers;
+}
+
 export async function fetchGuestbookNotes() {
   const local = loadLocalNotes();
   if (!isCloudGuestbookEnabled()) return local;
@@ -39,12 +48,7 @@ export async function fetchGuestbookNotes() {
   try {
     const res = await fetch(
       `${SUPABASE_URL}/rest/v1/guestbook_notes?select=id,author,message,date_label,created_at&order=created_at.desc&limit=80`,
-      {
-        headers: {
-          apikey: SUPABASE_ANON_KEY,
-          Authorization: `Bearer ${SUPABASE_ANON_KEY}`
-        }
-      }
+      { headers: buildAuthHeaders() }
     );
     if (!res.ok) return local;
     const rows = await res.json();
@@ -81,12 +85,10 @@ export async function postGuestbookNote({ author, message, date }) {
   try {
     const res = await fetch(`${SUPABASE_URL}/rest/v1/guestbook_notes`, {
       method: 'POST',
-      headers: {
+      headers: buildAuthHeaders({
         'Content-Type': 'application/json',
-        apikey: SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
         Prefer: 'return=minimal'
-      },
+      }),
       body: JSON.stringify({
         author: author.slice(0, 24),
         message: message.slice(0, 160),
