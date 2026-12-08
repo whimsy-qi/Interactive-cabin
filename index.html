@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>秋芍药的房间 · QIU SHAOYAO'S ROOM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+
+    <!-- Floating 3D-projected hover tooltip -->
+    <div id="hover-tooltip" class="hover-tooltip hidden">
+      <span class="tooltip-dot"></span>
+      <span id="tooltip-text"></span>
+    </div>
+
+    <!-- Floating toast for playful interactions -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Top-Left Identity Card (Reference-inspired) -->
+    <header class="hud-top-left">
+      <button id="avatar-btn" class="avatar-badge" title="关于秋芍药">秋</button>
+      <div class="identity-meta">
+        <div class="room-title">QIU SHAOYAO's ROOM</div>
+        <div class="room-subtitle">秋芍药的四季小屋</div>
+        <a
+          class="room-link"
+          href="https://github.com/whimsy-qi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          github.com/whimsy-qi
+        </a>
+      </div>
+    </header>
+
+    <!-- Top-Right Controls: 4 Seasons (each with its signature time of day!), Music, Guestbook, Home Reset -->
+    <div class="hud-top-right">
+      <div class="season-pill" role="group" aria-label="切换四季时刻">
+        <button class="season-btn active" data-season="spring" title="春日清晨">🌸 春</button>
+        <button class="season-btn" data-season="summer" title="夏日正午">☀ 夏</button>
+        <button class="season-btn" data-season="autumn" title="秋日半下午">🍁 秋</button>
+        <button class="season-btn" data-season="winter" title="冬日雪夜">❄ 冬</button>
+      </div>
+
+      <button id="music-btn" class="icon-circle" title="播放/暂停房间氛围音" aria-label="氛围音">
+        <span id="music-icon">♪</span>
+      </button>
+
+      <button id="guestbook-btn" class="icon-circle" title="访客留言角" aria-label="访客留言角">
+        <span>✎</span>
+      </button>
+
+      <button id="reset-btn" class="icon-circle" title="回到初始视角" aria-label="重置视角">
+        <span>⌂</span>
+      </button>
+    </div>
+
+    <!-- Side Detail Drawer -->
+    <aside id="detail-panel" class="detail-panel hidden" aria-hidden="true">
+      <div class="panel-header">
+        <div>
+          <div id="panel-kicker" class="panel-kicker"></div>
+          <h2 id="panel-title" class="panel-title"></h2>
+        </div>
+        <button id="panel-close" class="panel-close" aria-label="关闭面板">✕</button>
+      </div>
+      <div id="panel-body" class="panel-body"></div>
+    </aside>
+
+    <!-- Center Open Hardcover Book Modal (for clicking individual bookshelf books!) -->
+    <div id="book-modal" class="book-modal hidden" aria-hidden="true">
+      <div class="book-backdrop" id="book-backdrop"></div>
+      <div class="open-book-wrap">
+        <div class="open-book">
+          <div class="book-ribbon"></div>
+          <div class="book-half book-left">
+            <div class="book-ornament">✦ EX LIBRIS · 秋芍药的书架 ✦</div>
+            <h2 id="open-book-title" class="open-book-title"></h2>
+            <div id="open-book-author" class="open-book-author"></div>
+            <div class="book-left-divider"></div>
+            <p class="book-left-hint">点击右侧书页或下方按钮翻阅下一句</p>
+          </div>
+          <div class="book-spine-crease"></div>
+          <div id="open-book-right" class="book-half book-right" title="点击翻下一页">
+            <div id="open-book-quote" class="open-book-quote"></div>
+            <div class="open-book-footer">
+              <span id="open-book-page" class="open-book-page"></span>
+              <button id="open-book-next" class="open-book-flip-btn">翻下一页 ↻</button>
+            </div>
+          </div>
+        </div>
+        <button id="book-modal-close" class="book-modal-close" aria-label="合上书本">✕ 合上书本</button>
+      </div>
+    </div>
+
+    <!-- Center Interactive Stage Modal (Caishen Fortune Pouch, 3x3 Blindbox, Retro Camera, Starry Drift Bottle!) -->
+    <div id="stage-modal" class="stage-modal hidden" aria-hidden="true">
+      <div class="stage-backdrop" id="stage-backdrop"></div>
+      <div class="stage-card" id="stage-card">
+        <button id="stage-close" class="stage-close" aria-label="关闭弹窗">✕</button>
+        <div id="stage-content" class="stage-content"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
